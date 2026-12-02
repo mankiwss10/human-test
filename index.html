@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+<title>선형인간 vs 원형인간 진단기</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --txt: #f8fafc;
+    --sub: #94a3b8;
+    --lin: #38bdf8;
+    --cir: #f472b6;
+    --hyb: #a78bfa;
+    --line: #334155;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, sans-serif;
+  }
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .box {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(167, 139, 250, 0.15);
+    color: var(--hyb);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 1.65rem;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .grad {
+    background: linear-gradient(
+      90deg, var(--lin), var(--cir)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .desc {
+    color: var(--sub);
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+    word-break: keep-all;
+  }
+  .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn-main {
+    color: #0f172a;
+    background: linear-gradient(
+      90deg, var(--lin), var(--hyb)
+    );
+  }
+  .btn-sub {
+    background: var(--line);
+    color: var(--txt);
+    margin-top: 10px;
+  }
+  .btn-txt {
+    background: none;
+    border: none;
+    color: var(--sub);
+    margin-top: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .page { display: none; }
+  .page.on { display: block; }
+  .bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--bg);
+    border-radius: 99px;
+    margin: 8px 0 22px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+      90deg, var(--lin), var(--cir)
+    );
+    transition: 0.3s;
+  }
+  .q-txt {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    word-break: keep-all;
+  }
+  .opt {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--txt);
+    font-size: 0.95rem;
+    cursor: pointer;
+    word-break: keep-all;
+  }
+  .opt:hover { border-color: var(--hyb); }
+  .ratio-box {
+    background: var(--bg);
+    padding: 16px;
+    border-radius: 12px;
+    margin: 18px 0;
+  }
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  .r-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .res-box {
+    text-align: left;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .tip {
+    display: none;
+    text-align: left;
+    background: rgba(167, 139, 250, 0.1);
+    border-left: 4px solid var(--hyb);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <!-- 1. 시작 화면 -->
+  <div id="p1" class="page on">
+    <div class="badge">30초 사고방식 진단</div>
+    <h1>당신의 뇌는 <span class="grad">'선'</span>인가요,<br>
+      <span class="grad">'원'</span>인가요?</h1>
+    <p class="desc">
+      논리와 직관의 배합 비율(%)을 통해 나의
+      하이브리드 사고 지수를 확인해 보세요.
+    </p>
+    <button class="btn btn-main" onclick="start()">
+      진단 시작하기 →
+    </button>
+  </div>
+
+  <!-- 2. 질문 화면 -->
+  <div id="p2" class="page">
+    <div style="font-size:0.85rem;color:#94a3b8">
+      <span id="step">1 / 8</span>
+    </div>
+    <div class="bar-bg">
+      <div id="p-bar" class="bar-fill"></div>
+    </div>
+    <h2 id="q-title" class="q-txt"></h2>
+    <div id="opts"></div>
+  </div>
+
+  <!-- 3. 결과 화면 -->
+  <div id="p3" class="page">
+    <div class="badge">사고 스펙트럼 리포트</div>
+    <h1 id="r-title"></h1>
+    <div class="ratio-box">
+      <div class="labels">
+        <span style="color:var(--lin)">
+          📏 선형 <span id="l-pct"></span>%
+        </span>
+        <span style="color:var(--cir)">
+          ⭕ 원형 <span id="c-pct"></span>%
+        </span>
+      </div>
+      <div class="r-bar">
+        <div id="l-bar" style="background:var(--lin)">
+        </div>
+        <div id="c-bar" style="background:var(--cir)">
+        </div>
+      </div>
+    </div>
+    <div id="r-desc" class="res-box"></div>
+    <div id="r-tip" class="tip"></div>
+    <button class="btn btn-main" onclick="toggleTip()">
+      🔒 성장 & 보완 처방전 보기
+    </button>
+    <button class="btn btn-sub" onclick="copyRes()">
+      📋 결과 복사해 공유하기
+    </button>
+    <button class="btn-txt" onclick="start()">
+      다시 테스트하기
+    </button>
+  </div>
+</div>
+
+<script>
+const quiz = [
+  {
+    q: "새 프로젝트를 시작할 때 먼저 하는 행동은?",
+    a: "A→B→C 순서대로 일정과 단계를 짠다.",
+    b: "완성된 이미지와 분위기부터 그려본다."
+  },
+  {
+    q: "남의 주장을 들었을 때 납득하는 기준은?",
+    a: "데이터와 인과관계가 논리적으로 맞을 때",
+    b: "전체 맥락상 '이거다!' 싶은 느낌이 올 때"
+  },
+  {
+    q: "대화할 때 나의 평소 화법은?",
+    a: "서론-본론-결론을 나누어 핵심부터 말한다.",
+    b: "생각이 꼬리를 물어 주제가 자유롭게 뛴다."
+  },
+  {
+    q: "돌발 상황이 생겼을 때 대처 방식은?",
+    a: "원인을 분석하고 대안을 하나씩 검증한다.",
+    b: "직감과 임기응변으로 흐름을 틀어 넘긴다."
+  },
+  {
+    q: "아이디어를 떠올릴 때 주로 쓰는 방식은?",
+    a: "기존 사례와 규칙을 조합해 빈틈을 찾는다.",
+    b: "산책이나 멍때릴 때 갑자기 영감이 스친다."
+  },
+  {
+    q: "여행 계획을 세울 때 선호하는 스타일은?",
+    a: "동선과 이동 시간을 표로 깔끔히 정리한다.",
+    b: "큰 테마만 정하고 기분 따라 발길 닿는 대로."
+  },
+  {
+    q: "문제를 해결할 때 쾌감을 느끼는 순간은?",
+    a: "퍼즐이 인과관계대로 딱딱 맞아떨어질 때",
+    b: "남들이 못 본 새 관점으로 판을 뒤집었을 때"
+  },
+  {
+    q: "나의 평소 메모 습관에 가까운 것은?",
+    a: "번호와 기호를 써서 깔끔하게 구조화한다.",
+    b: "키워드와 화살표를 자유롭게 흩뿌려 적는다."
+  }
+];
+
+const types = [
+  {
+    min: 88,
+    t: "📏 극단적 선형인간",
+    d: "인과관계와 데이터만 믿는 유형입니다. " +
+       "증명되지 않은 느낌은 배제하고 빈틈없는 " +
+       "논리로 세상을 해석합니다.",
+    tip: "💡 처방전: 가끔은 결론을 정하지 않고 " +
+         "전체 흐름을 보며 유연성을 섞어보세요."
+  },
+  {
+    min: 62,
+    t: "📐 하이브리드형 선형인간",
+    d: "탄탄한 기획과 논리가 기본이지만, 중요한 " +
+       "순간에 유연한 직관과 기발한 아이디어를 " +
+       "발휘하는 유형입니다.",
+    tip: "💡 처방전: 회의 초반에는 논리적 판단을 " +
+         "잠시 멈추고 직관적 발상을 허용해 보세요."
+  },
+  {
+    min: 38,
+    t: "⚖️ 완전한 하이브리드인",
+    d: "선형의 구조화와 원형의 확산적 사고가 " +
+       "균형을 이룬 상태입니다. 분석할 땐 칼처럼, " +
+       "발상할 땐 바다처럼 사고합니다.",
+    tip: "💡 처방전: 기획할 땐 원 모드, 실행할 땐 " +
+         "선 모드로 스위치를 전환해 보세요."
+  },
+  {
+    min: 13,
+    t: "🎨 하이브리드형 원형인간",
+    d: "감각적이고 큰 그림을 먼저 보지만, 남을 " +
+       "설득할 땐 논리를 도구로 쓸 줄 아는 " +
+       "체계적인 직관인입니다.",
+    tip: "💡 처방전: 번뜩이는 영감을 핵심 키워드 " +
+         "3가지 인과관계로 메모하면 설득력이 늡니다."
+  },
+  {
+    min: 0,
+    t: "⭕ 극단적 원형인간",
+    d: "느낌과 영감으로 세상을 이해합니다. " +
+       "비약적 사고를 하지만 시대를 앞서가는 " +
+       "예술성과 통찰을 보여줍니다.",
+    tip: "💡 처방전: 영감을 메모하고 실행 순서를 " +
+         "1·2·3단계로 적으면 현실의 성과가 됩니다."
+  }
+];
+
+let idx = 0, lin = 0, shareTxt = "";
+
+function show(id) {
+  document.querySelectorAll(".page")
+    .forEach(p => p.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+}
+
+function start() {
+  idx = 0; lin = 0;
+  show("p2");
+  render();
+}
+
+function render() {
+  const q = quiz[idx];
+  const pct = ((idx + 1) / quiz.length) * 100;
+  document.getElementById("step").innerText =
+    `${idx + 1} / ${quiz.length}`;
+  document.getElementById("p-bar").style.width =
+    pct + "%";
+  document.getElementById("q-title").innerText = q.q;
+
+  const box = document.getElementById("opts");
+  box.innerHTML = "";
+  [q.a, q.b].forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerText = txt;
+    btn.onclick = () => pick(i === 0 ? 1 : 0);
+    box.appendChild(btn);
+  });
+}
+
+function pick(score) {
+  lin += score;
+  idx++;
+  idx < quiz.length ? render() : finish();
+}
+
+function finish() {
+  const lPct = Math.round((lin / quiz.length) * 100);
+  const cPct = 100 - lPct;
+  const res = types.find(x => lPct >= x.min);
+
+  document.getElementById("r-title").innerText = res.t;
+  document.getElementById("l-pct").innerText = lPct;
+  document.getElementById("c-pct").innerText = cPct;
+  document.getElementById("l-bar").style.width =
+    lPct + "%";
+  document.getElementById("c-bar").style.width =
+    cPct + "%";
+  document.getElementById("r-desc").innerText = res.d;
+
+  const tip = document.getElementById("r-tip");
+  tip.innerText = res.tip;
+  tip.style.display = "none";
+
+  shareTxt = `[선형 vs 원형 진단]\n${res.t}\n` +
+    `선형 ${lPct}% : 원형 ${cPct}%\n${res.d}`;
+  show("p3");
+}
+
+function toggleTip() {
+  const tip = document.getElementById("r-tip");
+  tip.style.display =
+    tip.style.display === "block" ? "none" : "block";
+}
+
+function copyRes() {
+  navigator.clipboard.writeText(shareTxt)
+    .then(() => alert("결과가 복사되었습니다!"));
+}
+</script>
+</body>
+</html>
