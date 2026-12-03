@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사고방식 진단기</title>
+<title>전설의 성향 종족 진단기</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -87,7 +87,7 @@
     margin-top: 10px;
   }
   .btn-sub:hover { background: #475569; }
-  
+
   .share-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -264,7 +264,7 @@
     transform: translateX(-50%);
     font-size: 0.9rem;
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   }
   #toast.show {
     visibility: visible;
@@ -284,12 +284,12 @@
 <div class="box">
   <!-- 1. 시작 화면 -->
   <div id="p1" class="page on">
-    <div class="badge">정밀 진단 (10문항)</div>
-    <h1>나의 핵심 사고방식은?</h1>
+    <div class="badge">정밀 판별 (10문항)</div>
+    <h1>나의 성향 종족 찾기</h1>
     <p class="desc">
-      내면의 의사결정 방식과 문제해결 스타일을 10개의 다차원 질문으로 정밀 분석하여, 단일 결과를 보여드립니다.
+      내면 깊숙이 흐르는 의사결정 방식과 직관의 속성을 분석하여, 당신이 속한 전설 속 3대 성향 종족 중 하나를 판명합니다.
     </p>
-    <button class="btn btn-main" onclick="goNext()">진단 시작하기</button>
+    <button class="btn btn-main" onclick="goNext()">판별 탐사 시작하기</button>
   </div>
 
   <!-- 2. 문항 화면 -->
@@ -303,15 +303,15 @@
 
   <!-- 3. 결과 화면 -->
   <div id="p3" class="page">
-    <div class="badge">진단 결과</div>
-    <h1>당신의 단일 사고 유형</h1>
+    <div class="badge">판별 완료</div>
+    <h1>당신의 최종 성향 종족</h1>
     <div id="res-type" class="result-type-box"></div>
     <div id="res-desc" class="res-desc-box"></div>
     <div id="res-advice" class="advice-box"></div>
     <div id="res-book" class="book-box"></div>
     <div id="res-media" class="media-box"></div>
-    <button class="btn btn-main" onclick="resetQuiz()">다시 테스트하기</button>
-    <button class="btn btn-sub" onclick="shareResult()">결과 공유하기 (복사)</button>
+    <button class="btn btn-main" onclick="resetQuiz()">다시 판별하기</button>
+    <button class="btn btn-sub" onclick="shareResult()">종족 증서 복사하기</button>
     <div class="share-group">
       <button class="btn-sns btn-twitter" onclick="shareTwitter()">X (트위터) 공유</button>
       <button class="btn-sns btn-facebook" onclick="shareFacebook()">페이스북 공유</button>
@@ -319,78 +319,78 @@
   </div>
 </div>
 
-<div id="toast">결과가 클립보드에 복사되었습니다!</div>
+<div id="toast">종족 증서가 복사되었습니다!</div>
 
 <script>
   const questions = [
     {
-      q: "1. 문제를 직면했을 때 먼저 하는 행동은?",
+      q: "1. 문제를 조우했을 때 당신의 본능적인 행동은?",
       a: [
-        { text: "원인과 단계를 세부적으로 쪼개 순서대로 분석한다.", score: "L" },
-        { text: "전체적인 맥락과 핵심 줄기를 직관적으로 파악한다.", score: "C" }
+        { text: "사건의 인과관계와 단계를 쪼개 순서대로 실마리를 추적한다.", score: "L" },
+        { text: "숲의 전체적인 맥락과 핵심 실루엣을 직관적으로 스캔한다.", score: "C" }
       ]
     },
     {
-      q: "2. 새로운 기술이나 지식을 습득할 때의 선호도는?",
+      q: "2. 새로운 고대 비급이나 지식을 습득할 때 선호하는 루트는?",
       a: [
-        { text: "기초 이론부터 체계적으로 빌드업하며 수강한다.", score: "L" },
-        { text: "실전 예제나 템플릿을 구경하며 감각적으로 깨우친다.", score: "C" }
+        { text: "기초 마스터리부터 단계별로 차근차근 수련하며 습득한다.", score: "L" },
+        { text: "직접 실전 사례나 응용 템플릿을 몸으로 부딪히며 체득한다.", score: "C" }
       ]
     },
     {
-      q: "3. 회의 도중 이견이 생기면 주로 어떻게 행동하나요?",
+      q: "3. 종족 회의 도중 의견 갈등이 생기면?",
       a: [
-        { text: "팩트와 데이터를 비교하여 가장 논리적인 안을 고른다.", score: "L" },
-        { text: "사람들의 톤앤매너와 유기적인 타협점을 찾으려 한다.", score: "C" }
+        { text: "명확한 팩트와 수치 데이터 검증을 통해 참과 거짓을 밝힌다.", score: "L" },
+        { text: "참석자들의 대화 맥락과 감정선을 살펴 유기적 합의점을 찾는다.", score: "C" }
       ]
     },
     {
-      q: "4. 예측할 수 없는 상황이 닥쳤을 때 대처법은?",
+      q: "4. 예측하지 못한 위기가 눈앞에 닥쳤을 때 대처법은?",
       a: [
-        { text: "기존에 수립해둔 로드맵이나 예비 시나리오를 빠르게 검토한다.", score: "L" },
-        { text: "그 순간 떠오르는 직감과 임기응변에 승부를 건다.", score: "C" }
+        { text: "기존에 구축한 방어 지침이나 예비 시나리오를 신속히 가동한다.", score: "L" },
+        { text: "찰나의 순간 직관적으로 번뜩이는 임기응변에 승부를 던진다.", score: "C" }
       ]
     },
     {
-      q: "5. 일상 속에서 더 끌리는 목표 관리 방식은?",
+      q: "5. 목표를 관리할 때 본인에게 더 평화로움을 주는 방식은?",
       a: [
-        { text: "구체적인 수치와 타임라인이 포함된 스케줄을 짜는 것", score: "L" },
-        { text: "지향해야 할 큰 비전과 가치 위주로 마인드맵을 그리는 것", score: "C" }
+        { text: "시간과 정량적 수치가 정확히 표기된 정밀한 체크리스트 수립", score: "L" },
+        { text: "이정표가 될 거대한 비전과 흐름을 그려놓는 마인드맵 수립", score: "C" }
       ]
     },
     {
-      q: "6. 의사결정을 할 때 나를 설득할 수 있는 것은?",
+      q: "6. 당신의 결단을 뒤흔들 수 있는 결정적인 요소는?",
       a: [
-        { text: "누구도 반박하기 힘든 정교하고 체계적인 논리적 증명", score: "L" },
-        { text: "상황에 녹아 있는 보이지 않는 맥락과 강력한 느낌", score: "C" }
+        { text: "모두가 고개를 끄덕일 수밖에 없는 논리 정연하고 명백한 증거", score: "L" },
+        { text: "마음속 깊은 곳에서 이끄는 정체 모를 강력한 육감과 흐름", score: "C" }
       ]
     },
     {
-      q: "7. 과거의 경험을 돌이켜보고 학습할 때 주로 나는?",
+      q: "7. 과거의 실수를 돌아보고 피드백할 때 모습은?",
       a: [
-        { text: "정확히 어떤 원인 때문에 이런 결과가 났는지 순차적으로 짚어본다.", score: "L" },
-        { text: "당시의 정황과 다차원적인 관계망을 통째로 오버랩하며 반추한다.", score: "C" }
+        { text: "몇 단계에서 어떤 변수 제어가 실패했는지 원인을 역추적한다.", score: "L" },
+        { text: "당시 벌어진 종합적인 분위기와 관계 구도를 통째로 복기한다.", score: "C" }
       ]
     },
     {
-      q: "8. 업무 지시를 내리거나 전달받을 때 선호하는 양식은?",
+      q: "8. 타인에게 행동 지침을 하달하거나 전달받을 때 선호하는 서식은?",
       a: [
-        { text: "단계별 작업 프로세스(1단계, 2단계...)가 수치로 정의된 양식", score: "L" },
-        { text: "최종 비전과 왜 이 일을 해야 하는지에 대한 철학적 의도 중심", score: "C" }
+        { text: "수치화된 타임라인과 체크리스트로 딱딱 끊어지는 매뉴얼", score: "L" },
+        { text: "왜 이 모험을 떠나야 하는지 근본 가치와 최종 비전 중심의 가이드라인", score: "C" }
       ]
     },
     {
-      q: "9. 다른 팀과의 협업 상황에서 나의 역할은 주로?",
+      q: "9. 연합 동맹(협업) 전선에서 당신의 주된 역할은?",
       a: [
-        { text: "목표치 분배, 명확한 책임 소재, 규칙을 정리하고 중재한다.", score: "L" },
-        { text: "모두가 유기적으로 연결되고 소통하도록 돕는 촉진자가 된다.", score: "C" }
+        { text: "공평한 분배, 엄격한 규칙 조율 및 시스템 설계자", score: "L" },
+        { text: "감정적 화합을 유도하고 서로의 연결을 활성화하는 소통의 매개자", score: "C" }
       ]
     },
     {
-      q: "10. 당신은 스스로 어떤 가치를 추구한다고 생각하나요?",
+      q: "10. 당신이 추구하는 최고의 영광은 무엇입니까?",
       a: [
-        { text: "철저한 객관성, 일관성, 정밀함", score: "L" },
-        { text: "도전정신, 영감, 입체적 조화", score: "C" }
+        { text: "빈틈없는 객관성, 영속성, 그리고 극강의 정밀성", score: "L" },
+        { text: "끝없는 창의성, 영혼의 떨림, 입체적인 대조화", score: "C" }
       ]
     }
   ];
@@ -399,7 +399,7 @@
   let scores = { L: 0, C: 0 };
   let finalTitle = "";
 
-  function goNext() {
+  function goNext() { 
     document.getElementById("p1").classList.remove("on");
     document.getElementById("p2").classList.add("on");
     showQuestion();
@@ -446,44 +446,44 @@
     let media = "";
 
     if (countL >= 7) {
-      typeName = "논리인 (Linear Thinker)";
-      desc = "귀하는 강한 원인-결과 구조에 집중하며, 단계적인 팩트 기반 추론으로 문제를 정밀하게 파악합니다. 명확한 시나리오가 짜여져 있을 때 가장 효율적으로 일합니다.";
-      advice = "<strong>논리 성장에 도움을 줄 조언:</strong> 때로는 변칙적이고 논리 바깥에 존재하는 감정적 합의나 크리에이티브한 도약이 판도를 바꿉니다. 가끔은 가설 검증 없이 직감적인 시도를 행해보세요.";
-      book = "<strong>추천 도서:</strong> 《생각에 관한 생각》 (다니엘 카네만)";
-      media = `<strong>추천 미디어:</strong>
-               <div class="media-item">• 뉴스레터: <a href="https://www.technologyreview.co.kr/" target="_blank">MIT 테크놀로지 리뷰</a> (최첨단 공학 분석)</div>
-               <div class="media-item">• 웹사이트: <a href="https://www.lesswrong.com/" target="_blank">LessWrong</a> (합리적 의사결정 포럼)</div>`;
-    } else if (countC >= 7) { 
-      typeName = "직관인 (Circular Thinker)";
-      desc = "귀하는 보이지 않는 전체 맥락과 유기적인 관계 속에서 본질을 빠르게 스캔합니다. 규칙과 프레임에 얽매이지 않고 높은 통찰과 임기응변 능력을 보입니다.";
-      advice = "<strong>직관 성장에 도움을 줄 조언:</strong> 당신의 번뜩이는 아이디어와 인사이트가 빛을 발하려면, 팀원들에게 납득을 선사할 최소한의 계량화된 데이터 지표와 수치 정리가 수반되어야 합니다.";
-      book = "<strong>추천 도서:</strong> 《아웃라이어》 (말콤 글래드웰)";
-      media = `<strong>추천 미디어:</strong>
-               <div class="media-item">• 뉴스레터: <a href="https://stibee.com/category/trend" target="_blank">스티비 트렌드릿</a> (감각적인 마케터 통찰)</div>
-               <div class="media-item">• 웹사이트: <a href="https://www.designspire.com/" target="_blank">Designspire</a> (다차원 영감 사이트)</div>`;
+      typeName = "논리 종족 (Logical Tribe)";
+      desc = "귀하는 인과율과 정량 분석의 축복을 받고 태어난 <strong>'논리 종족'</strong>입니다. 감정에 휘둘리지 않고 파편화된 사실 속에서 명백한 지름길을 설계하는 능력이 매우 뛰어납니다.";
+      advice = "<strong>논리 종족을 위한 축복의 조언:</strong> 전 우주에는 가끔 데이터와 수식 너머에 실존하는 예기치 못한 도약이 존재합니다. 가설 없이 무작정 직감에 몸을 맡기는 '모험'을 두려워하지 마세요.";
+      book = "<strong>추천 전서:</strong> 《생각에 관한 생각》 (다니엘 카네만)";
+      media = `<strong>탐색하기 좋은 영토:</strong>
+               <div class="media-item">• 뉴스레터: <a href="https://www.technologyreview.co.kr/" target="_blank">MIT 테크놀로지 리뷰</a> (최신 기술 동향 연구소)</div>
+               <div class="media-item">• 지식 기지: <a href="https://www.lesswrong.com/" target="_blank">LessWrong</a> (합리주의 훈련 포럼)</div>`;
+    } else if (countC >= 7) {
+      typeName = "직관 종족 (Intuitive Tribe)";
+      desc = "귀하는 보이지 않는 거대한 영적 파동과 맥락을 본능적으로 감지하는 <strong>'직관 종족'</strong>입니다. 지표가 정형화되기 전에도 상황의 본질을 꿰뚫어 보며 고도의 예술성과 유연함으로 판도를 이끕니다.";
+      advice = "<strong>직관 종족을 위한 축복의 조언:</strong> 당신의 예리한 예지력(직감)이 다른 이들에게 온전히 전해지려면, 상대방의 이성을 설득할 최소한의 뼈대와 규칙적인 근거를 다져주는 성의가 수반되어야 합니다.";
+      book = "<strong>추천 전서:</strong> 《아웃라이어》 (말콤 글래드웰)";
+      media = `<strong>탐색하기 좋은 영토:</strong>
+               <div class="media-item">• 매체: <a href="https://stibee.com/category/trend" target="_blank">스티비 트렌드릿</a> (대중의 심리와 트렌드 통찰)</div>
+               <div class="media-item">• 시각 영지: <a href="https://www.designspire.com/" target="_blank">Designspire</a> (예술적 감성을 수확하는 영감지)</div>`;
     } else {
-      typeName = "하이브리드인 (Hybrid Thinker)";
-      desc = "귀하는 차가운 데이터 분석력과 뜨거운 직관적 통찰력을 균형 있게 다룰 수 있는 입체적 사고형입니다. 때로는 체계적으로 조율하고, 때로는 과감하게 돌파합니다.";
-      advice = "<strong>하이브리드 성장에 도움을 줄 조언:</strong> 상황에 따라 도구를 갈아끼우는 뛰어난 멀티태스커입니다. 다만 두 성향이 머릿속에서 지나치게 대립하며 우유부단해지지 않도록 명확한 우선순위 타임라인을 두는 것이 좋습니다.";
-      book = "<strong>추천 도서:</strong> 《린 스타트업》 (에릭 리스)";
-      media = `<strong>추천 미디어:</strong>
-               <div class="media-item">• 뉴스레터: <a href="https://publy.co/" target="_blank">퍼블리 오리지널</a> (기획과 분석의 균형)</div>
-               <div class="media-item">• 웹사이트: <a href="https://fs.blog/" target="_blank">Farnam Street</a> (다학제적 멘탈 모델 라이브러리)</div>`;
+      typeName = "논리직관 종족 (Hybrid Tribe)";
+      desc = "귀하는 냉철한 연역적 칼날과 뜨거운 번득임을 조화롭게 다루는 <strong>'논리직관 종족'</strong>입니다. 양 극단의 힘을 유기적으로 교차하는 유연성을 탑재한 고도의 입체적 종족입니다.";
+      advice = "<strong>논리직관 종족을 위한 축복의 조언:</strong> 분석과 직관이라는 강력한 두 도구가 머릿속에서 지나치게 대결하며 행동을 머뭇거리게 만들 수 있습니다. 선택 장애가 생기기 전에 가벼운 타임라인 규칙을 설정해 조율하세요.";
+      book = "<strong>추천 전서:</strong> 《린 스타트업》 (에릭 리스)";
+      media = `<strong>탐색하기 좋은 영토:</strong>
+               <div class="media-item">• 지식 보관소: <a href="https://publy.co/" target="_blank">퍼블리</a> (실무 지식과 영감의 균형)</div>
+               <div class="media-item">• 아카이브: <a href="https://fs.blog/" target="_blank">Farnam Street</a> (학제를 아우르는 최고의 멘탈 모델 갤러리)</div>`;
     }
 
     finalTitle = typeName;
     document.getElementById("res-type").innerText = typeName;
     document.getElementById("res-desc").innerHTML = desc;
     document.getElementById("res-advice").innerHTML = `
-      <div class="advice-title">💡 성장 가이드</div>
+      <div class="advice-title">💡 종족 성장 가이드</div>
       <div>${advice}</div>
     `;
     document.getElementById("res-book").innerHTML = `
-      <div class="book-title">📖 추천 도서</div>
+      <div class="book-title">📖 지혜의 고대 전서</div>
       <div>${book}</div>
     `;
     document.getElementById("res-media").innerHTML = `
-      <div class="media-title">🔗 추천 미디어 및 사이트</div>
+      <div class="media-title">🔗 종족 추천 탐색지</div>
       <div>${media}</div>
     `;
   }
@@ -496,18 +496,18 @@
   }
 
   function shareResult() {
-    const textToCopy = `[사고방식 진단 결과]
-나의 핵심 사고방식은: ${finalTitle} 입니다!
-귀하의 성향에 맞는 분석과 성장 가이드를 확인해보세요.`;
+    const textToCopy = `[전설의 성향 종족 진단 결과]
+나의 핵심 종족은: ${finalTitle} 입니다!
+내면의 성향과 어울리는 고대 도서를 확인해보세요.`;
     navigator.clipboard.writeText(textToCopy).then(() => {
-      showToast("결과가 클립보드에 복사되었습니다!");
+      showToast("종족 증서가 성공적으로 복사되었습니다!");
     }).catch(err => {
-      console.error("클립보드 복사 실패:", err);
+      console.error("복사 실패:", err);
     });
   }
 
   function shareTwitter() {
-    const text = encodeURIComponent(`[사고방식 진단 결과] 나의 핵심 사고방식은: ${finalTitle} 입니다!`);
+    const text = encodeURIComponent(`[성향 종족 진단] 나의 성향 종족은: ${finalTitle} 입니다!`);
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
   }
