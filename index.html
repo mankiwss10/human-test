@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>종족 유형 테스트</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --txt: #0f172a;
+    --sub: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-muted: #e0e7ff;
+    --line: #e2e8f0;
+    --line-soft: #f1f5f9;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .box {
+    width: 100%;
+    max-width: 512px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    margin: auto;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    font-size: 1.95rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
+  .desc {
+    color: var(--sub);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    word-break: keep-all;
+  }
+  .divider {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 24px;
+  }
+  .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  .btn-main {
+    color: #ffffff;
+    background: var(--primary);
+  }
+  .btn-main:hover {
+    background: var(--primary-hover);
+  }
+  .btn-main.inactive {
+    background: var(--primary-muted);
+    color: #818cf8;
+  }
+  .btn-main.inactive:hover {
+    background: var(--primary-muted);
+  }
+  .btn-sub {
+    background: var(--line-soft);
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .btn-sub:hover:not(:disabled) {
+    background: var(--line);
+  }
+  .btn-sub:disabled {
+    color: #cbd5e1;
+    cursor: not-allowed;
+  }
+  .page {
+    display: none;
+  }
+  .page.on {
+    display: block;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sub);
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-info .q-label {
+    color: var(--primary);
+  }
+  .segments {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .seg {
+    height: 6px;
+    flex: 1;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background-color 0.2s ease;
+  }
+  .seg.active {
+    background: var(--primary);
+  }
+  .q-txt {
+    text-align: left;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin-bottom: 22px;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+  .options-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .opt {
+    width: 100%;
+    min-height: 56px;
+    text-align: left;
+    padding: 16px;
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    word-break: keep-all;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .opt:hover {
+    border-color: #a5b4fc;
+    background: #f8fafc;
+  }
+  .opt.selected {
+    border-color: var(--primary);
+    background: rgba(238, 242, 255, 0.75);
+    color: var(--txt);
+  }
+  .opt-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--line-soft);
+    color: var(--sub);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt.selected .opt-badge {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 20px;
+  }
+  .nav-grid .btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  .result-type-box {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 24px 16px;
+    border-radius: 16px;
+    margin: 18px 0 12px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+  .score-meta {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 22px;
+  }
+  .res-body {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 20px;
+    text-align: left;
+    margin-bottom: 26px;
+  }
+  .res-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #475569;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+  .res-desc strong {
+    color: var(--txt);
+  }
+  .tip-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #78350f;
+    word-break: keep-all;
+  }
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .result-actions .nav-grid {
+    border-top: none;
+    padding-top: 0;
+  }
+  #toast {
+    visibility: hidden;
+    min-width: 240px;
+    max-width: 90vw;
+    background-color: #0f172a;
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 12px 18px;
+    position: fixed;
+    z-index: 100;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  }
+  #toast.show {
+    visibility: visible;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <!-- 1. 시작 화면 -->
+  <div id="p1" class="page on">
+    <p class="eyebrow">10문항 · 논리 vs 직관</p>
+    <h1>종족 유형 테스트</h1>
+    <p class="desc">나는 무슨 종족일까?</p>
+    <div class="divider">
+      <button type="button" class="btn btn-main" onclick="startQuiz()">테스트 시작하기</button>
+    </div>
+  </div>
+
+  <!-- 2. 문항 화면 -->
+  <div id="p2" class="page">
+    <div class="progress-info">
+      <span id="q-num" class="q-label">Q1</span>
+      <span id="q-count">1 / 10</span>
+    </div>
+    <div id="segments" class="segments"></div>
+    <div id="question" class="q-txt"></div>
+    <div id="options" class="options-wrap"></div>
+    <div class="nav-grid">
+      <button type="button" class="btn btn-sub" onclick="goFirst()">처음</button>
+      <button type="button" id="btn-prev" class="btn btn-sub" onclick="goPrev()">이전</button>
+      <button type="button" id="btn-next" class="btn btn-main" onclick="goNext()">다음</button>
+    </div>
+  </div>
+
+  <!-- 3. 결과 화면 -->
+  <div id="p3" class="page">
+    <p class="eyebrow">테스트 결과</p>
+    <h1>당신의 유형은</h1>
+    <div id="res-type" class="result-type-box"></div>
+    <p id="res-meta" class="score-meta"></p>
+    <div class="res-body">
+      <p id="res-desc" class="res-desc"></p>
+      <div id="res-tip" class="tip-box"></div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn btn-main" onclick="shareResult()">공유하기</button>
+      <div class="nav-grid">
+        <button type="button" class="btn btn-sub" onclick="goFirst()">처음</button>
+        <button type="button" class="btn btn-sub" onclick="goPrevFromResult()">이전</button>
+        <button type="button" class="btn btn-sub" onclick="restartFromQ1()">다시 하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const questions = [
+  {
+    "q": "문제가 생겼을 때 나의 첫 번째 반응은?",
+    "a": [
+      {
+        "text": "원인과 순서를 차근차근 따져보며 해결책을 찾는다.",
+        "score": "L"
+      },
+      {
+        "text": "전체적인 상황과 느낌을 빠르게 스캔해 감을 잡는다.",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "새로운 걸 배울 때 더 편한 방식은?",
+    "a": [
+      {
+        "text": "기초 이론과 설명서부터 단계별로 익히는 편이다.",
+        "score": "L"
+      },
+      {
+        "text": "일단 직접 부딪혀 보면서 몸으로 익히는 편이다.",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "대화나 회의 중 의견이 갈릴 때 나는?",
+    "a": [
+      {
+        "text": "객관적인 사실과 근거를 들어 정리하는 편이다.",
+        "score": "L"
+      },
+      {
+        "text": "상대의 감정과 분위기를 살피며 조율하는 편이다.",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "예상치 못한 돌발 상황이 생겼을 때 대처법은?",
+    "a": [
+      {
+        "text": "미리 생각해 둔 플랜이나 기존 매뉴얼대로 움직인다.",
+        "score": "L"
+      },
+      {
+        "text": "그 순간 떠오르는 기지와 임기응변으로 돌파한다.",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "목표나 일정을 관리할 때 더 마음이 편한 쪽은?",
+    "a": [
+      {
+        "text": "시간과 할 일이 딱딱 정리된 체크리스트",
+        "score": "L"
+      },
+      {
+        "text": "큰 방향과 흐름만 잡아둔 자유로운 메모",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "결정을 내릴 때 나를 움직이는 결정적 한 방은?",
+    "a": [
+      {
+        "text": "누가 봐도 납득할 만한 확실한 증거와 논리",
+        "score": "L"
+      },
+      {
+        "text": "왠지 모르게 끌리는 강력한 느낌과 직감",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "지나간 실수를 돌아볼 때 나의 모습은?",
+    "a": [
+      {
+        "text": "어느 단계에서 무엇이 잘못됐는지 원인을 분석한다.",
+        "score": "L"
+      },
+      {
+        "text": "그때의 전체적인 분위기와 상황 맥락을 떠올린다.",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "누군가에게 일을 설명하거나 전달받을 때 선호하는 스타일은?",
+    "a": [
+      {
+        "text": "숫자와 순서가 명확하게 정리된 깔끔한 요약본",
+        "score": "L"
+      },
+      {
+        "text": "이 일을 왜 해야 하는지 큰 그림과 취지 중심의 설명",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "팀플이나 모임에서 내가 주로 맡게 되는 역할은?",
+    "a": [
+      {
+        "text": "역할 분배, 일정 체크 등 체계를 잡는 정리자",
+        "score": "L"
+      },
+      {
+        "text": "아이디어를 내고 분위기를 부드럽게 만드는 윤활유",
+        "score": "C"
+      }
+    ]
+  },
+  {
+    "q": "내가 더 멋지다고 생각하는 가치관은?",
+    "a": [
+      {
+        "text": "빈틈없는 정확함, 일관성, 탄탄한 논리력",
+        "score": "L"
+      },
+      {
+        "text": "남다른 창의성, 유연한 사고, 번뜩이는 센스",
+        "score": "C"
+      }
+    ]
+  }
+];
+
+  let curIdx = 0;
+  let answers = new Array(questions.length).fill(null);
+  let finalTitle = "";
+  let toastTimer = null;
+
+  function showPage(pageId) {
+    document.getElementById("p1").classList.remove("on");
+    document.getElementById("p2").classList.remove("on");
+    document.getElementById("p3").classList.remove("on");
+    document.getElementById(pageId).classList.add("on");
+  }
+
+  function startQuiz() {
+    curIdx = 0;
+    showPage("p2");
+    showQuestion();
+  }
+
+  function goFirst() {
+    curIdx = 0;
+    answers = new Array(questions.length).fill(null);
+    showPage("p1");
+  }
+
+  function restartFromQ1() {
+    curIdx = 0;
+    answers = new Array(questions.length).fill(null);
+    showPage("p2");
+    showQuestion();
+  }
+
+  function goPrev() {
+    if (curIdx > 0) {
+      curIdx--;
+      showQuestion();
+    }
+  }
+
+  function goPrevFromResult() {
+    curIdx = questions.length - 1;
+    showPage("p2");
+    showQuestion();
+  }
+
+  function goNext() {
+    if (answers[curIdx] === null) {
+      showToast("선택지를 먼저 골라주세요.");
+      return;
+    }
+    if (curIdx < questions.length - 1) {
+      curIdx++;
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showQuestion() {
+    document.getElementById("q-num").innerText = "Q" + (curIdx + 1);
+    document.getElementById("q-count").innerText = (curIdx + 1) + " / " + questions.length;
+
+    const segWrap = document.getElementById("segments");
+    segWrap.innerHTML = "";
+    for (let i = 0; i < questions.length; i++) {
+      const seg = document.createElement("div");
+      seg.className = i <= curIdx ? "seg active" : "seg";
+      segWrap.appendChild(seg);
+    }
+
+    const qData = questions[curIdx];
+    document.getElementById("question").innerText = qData.q;
+
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+
+    qData.a.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isSelected = answers[curIdx] === opt.score;
+      btn.className = isSelected ? "opt selected" : "opt";
+
+      const badge = document.createElement("span");
+      badge.className = "opt-badge";
+      badge.innerText = isSelected ? "✓" : String.fromCharCode(65 + idx);
+
+      const textSpan = document.createElement("span");
+      textSpan.innerText = opt.text;
+
+      btn.appendChild(badge);
+      btn.appendChild(textSpan);
+      btn.onclick = () => {
+        answers[curIdx] = opt.score;
+        showQuestion();
+      };
+      optDiv.appendChild(btn);
+    });
+
+    const prevBtn = document.getElementById("btn-prev");
+    prevBtn.disabled = curIdx === 0;
+
+    const nextBtn = document.getElementById("btn-next");
+    if (answers[curIdx] === null) {
+      nextBtn.classList.add("inactive");
+    } else {
+      nextBtn.classList.remove("inactive");
+    }
+  }
+
+  function showResult() {
+    showPage("p3");
+
+    const countL = answers.filter((a) => a === "L").length;
+    const countC = answers.filter((a) => a === "C").length;
+
+    let typeName = "";
+    let desc = "";
+    let tip = "";
+
+    if (countL >= 7) {
+      typeName = "논리인";
+      desc = "감정에 휩쓸리기보다 사실과 근거를 바탕으로 움직이는 <strong>‘논리인’</strong>입니다. 복잡한 상황에서도 핵심 원인을 빠르게 파악하고 체계적으로 해결책을 세우는 능력이 뛰어납니다.";
+      tip = "<strong>한 줄 팁:</strong> 가끔은 완벽한 근거가 없어도 느낌이 이끄는 대로 가볍게 시도해 보세요!";
+    } else if (countC >= 7) {
+      typeName = "직관인";
+      desc = "전체적인 흐름과 분위기를 본능적으로 읽어내는 <strong>‘직관인’</strong>입니다. 틀에 박힌 방식보다 유연한 센스와 감각으로 새로운 아이디어를 떠올리고 상황을 이끄는 데 강점이 있습니다.";
+      tip = "<strong>한 줄 팁:</strong> 번뜩이는 아이디어를 실행할 때 간단한 체크리스트만 더해준다면 훨씬 강력해집니다!";
+    } else {
+      typeName = "하이브리드인(논리-직관인)";
+      desc = "냉철한 분석력과 유연한 직관을 상황에 맞게 꺼내 쓰는 <strong>‘하이브리드인(논리-직관인)’</strong>입니다. 현실적인 근거를 챙기면서도 전체 맥락을 놓치지 않는 균형 잡힌 성향입니다.";
+      tip = "<strong>한 줄 팁:</strong> 두 가지 시각이 동시에 작동해 고민이 길어질 땐, 작은 기준 하나만 먼저 정해보세요!";
+    }
+
+    finalTitle = typeName;
+    document.getElementById("res-type").innerText = typeName;
+    document.getElementById("res-meta").innerText = "논리 " + countL + "문항 · 직관 " + countC + "문항";
+    document.getElementById("res-desc").innerHTML = desc;
+    document.getElementById("res-tip").innerHTML = tip;
+  }
+
+  async function shareResult() {
+    const shareUrl = window.location.href;
+    const shareText = "[종족 유형 테스트]\n나의 유형은 '" + finalTitle + "'입니다!\n너는 무슨 유형인지 테스트해보기 👇\n" + shareUrl;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "종족 유형 테스트",
+          text: "[종족 유형 테스트] 나의 유형은 '" + finalTitle + "'입니다! 너는 무슨 유형인지 테스트해보기 👇",
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      showToast("결과와 링크가 복사되었습니다! 원하는 SNS에 붙여넣으세요.");
+    } catch (err) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("결과와 링크가 복사되었습니다! 원하는 SNS에 붙여넣으세요.");
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.className = "show";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.className = "";
+    }, 2500);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (!document.getElementById("p2").classList.contains("on")) return;
+    if (e.key === "ArrowLeft" && curIdx > 0) {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === "ArrowRight" && answers[curIdx] !== null) {
+      e.preventDefault();
+      goNext();
+    }
+  });
+</script>
+</body>
+</html>
